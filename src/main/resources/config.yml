@@ -1,0 +1,19 @@
+# Настройки интеграции с Citizens
+npc:
+  # Имя NPC-священника (цветовые коды игнорируются при сравнении)
+  priest-name: "-Priest-"
+  # Радиус поиска второго игрока рядом с NPC для начала церемонии (в блоках)
+  ceremony-radius: 5.0
+  # Время на ответ обоим игрокам (в секундах)
+  request-timeout: 30
+  # Эффекты при успешном браке
+  effects:
+    particles: true
+    sound: "ENTITY_PLAYER_LEVELUP"
+
+# Оформление меню
+gui:
+  filler-material: "PINK_STAINED_GLASS_PANE"
+  couple-item-material: "PLAYER_HEAD"
+  church-default-icon: "BELL"
+  priest-item-material: "PLAYER_HEAD"
