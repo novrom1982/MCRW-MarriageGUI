@@ -313,22 +313,22 @@ public class MenuFactory {
 
         fillBorders(plugin, inv);
 
-        record ColorOption(Material mat, String title, String colorCode) {}
+        record ColorOption(Material mat, String colorCode) {}
         List<ColorOption> colors = List.of(
-                new ColorOption(Material.RED_DYE, "&cКрасный", "RED"),
-                new ColorOption(Material.PINK_DYE, "&dРозовый", "LIGHT_PURPLE"),
-                new ColorOption(Material.PURPLE_DYE, "&5Фиолетовый", "DARK_PURPLE"),
-                new ColorOption(Material.ORANGE_DYE, "&6Золотой", "GOLD"),
-                new ColorOption(Material.YELLOW_DYE, "&eЖёлтый", "YELLOW"),
-                new ColorOption(Material.LIME_DYE, "&aЛаймовый", "GREEN"),
-                new ColorOption(Material.GREEN_DYE, "&2Зелёный", "DARK_GREEN"),
-                new ColorOption(Material.LIGHT_BLUE_DYE, "&bГолубой", "AQUA"),
-                new ColorOption(Material.CYAN_DYE, "&3Бирюзовый", "DARK_AQUA"),
-                new ColorOption(Material.BLUE_DYE, "&9Синий", "BLUE"),
-                new ColorOption(Material.LAPIS_LAZULI, "&1Тёмно-синий", "DARK_BLUE"),
-                new ColorOption(Material.WHITE_DYE, "&fБелый", "WHITE"),
-                new ColorOption(Material.LIGHT_GRAY_DYE, "&7Светло-серый", "GRAY"),
-                new ColorOption(Material.GRAY_DYE, "&8Тёмно-серый", "DARK_GRAY")
+                new ColorOption(Material.RED_DYE, "RED"),
+                new ColorOption(Material.PINK_DYE, "LIGHT_PURPLE"),
+                new ColorOption(Material.PURPLE_DYE, "DARK_PURPLE"),
+                new ColorOption(Material.ORANGE_DYE, "GOLD"),
+                new ColorOption(Material.YELLOW_DYE, "YELLOW"),
+                new ColorOption(Material.LIME_DYE, "GREEN"),
+                new ColorOption(Material.GREEN_DYE, "DARK_GREEN"),
+                new ColorOption(Material.LIGHT_BLUE_DYE, "AQUA"),
+                new ColorOption(Material.CYAN_DYE, "DARK_AQUA"),
+                new ColorOption(Material.BLUE_DYE, "BLUE"),
+                new ColorOption(Material.LAPIS_LAZULI, "DARK_BLUE"),
+                new ColorOption(Material.WHITE_DYE, "WHITE"),
+                new ColorOption(Material.LIGHT_GRAY_DYE, "GRAY"),
+                new ColorOption(Material.GRAY_DYE, "DARK_GRAY")
         );
 
         int[] slots = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25};
@@ -336,9 +336,10 @@ public class MenuFactory {
 
         for (int i = 0; i < colors.size() && i < slots.length; i++) {
             ColorOption opt = colors.get(i);
+            String title = msg.getRaw("gui.colors." + opt.colorCode());
             inv.setItem(slots[i], createItem(opt.mat(),
-                    legacy.deserialize(opt.title() + " ❤"),
-                    List.of(legacy.deserialize("&7Нажмите, чтобы выбрать")),
+                    legacy.deserialize(title + " ❤"),
+                    msg.getComponentList("gui.color-item-lore"),
                     "SET_COLOR", opt.colorCode()));
         }
 

@@ -1,0 +1,159 @@
+prefix: "&d[Weddings] &r"
+
+msg:
+  no-permission: "&cYou do not have permission to do this!"
+  partner-no-permission: "&cPlayer &e{0} &cdoes not have permission to get married!"
+  already-married: "&cYou are already married! Polygamy is disabled."
+  partner-already-married: "&cPlayer &e{0} &cis already married!"
+  already-in-ceremony: "&eYou or your partner are already in a wedding ceremony!"
+  ceremony-started: "&dPriest &6{0} &dis starting a ceremony for &e{1} &dand &e{2}&d!"
+  consent-marry-request: "&fDo you agree to marry &e{0}&f?"
+  accept-player: "&a&l[✔ Yes, I do!]"
+  decline-player: "&c&l[✖ No, I decline]"
+  accept-marriage: "&aYou have accepted the marriage! Waiting for your partner..."
+  decline-marriage: "&cYou declined the marriage."
+  partner-refused-marriage: "&cPlayer &e{0} &cdeclined the marriage."
+  timeout-marriage: "&eThe wedding ceremony timed out."
+  marriage-success: "&d&lCongratulations! &fPlayers &e{0} &fand &e{1} &fare now married!"
+  welcoming-church: "&aWelcome to &e{0}&a!"
+  church-not-found: "&cChurch not found!"
+  church-created: "&aChurch &e{0} &a(ID: &f{1}&a) has been saved at your location!"
+  church-deleted: "&eChurch with ID &f{0} &ehas been deleted."
+  reloaded: "&aMCRW-MarriageGUI configuration and language files reloaded!"
+  enter-partner-name: "&eUse command: &6/marry <player> &eor approach the priest together."
+  divorce-cancelled: "&eDivorce cancelled."
+  not-enough-money: "&cNot enough money! Required: &e{0}&c."
+  partner-not-enough-money: "&cPlayer &e{0} &cdoes not have enough money for the wedding (&e{1}&c)!"
+  money-withdrawn: "&7Withdrawn &e{0} &7from your account."
+
+gui:
+  marry-menu-title: "&8Marriage Menu"
+  couples-list-title: "&8Married Couples (Page {0})"
+  churches-list-title: "&8Churches & Temples"
+  priests-list-title: "&8Online Priests"
+  divorce-confirm-title: "&8Confirm Divorce"
+  color-picker-title: "&8Choose Heart Color"
+
+  btn-couples-name: "&d❤ Married Couples"
+  btn-couples-lore:
+    - "&7View all registered"
+    - "&7couples on the server."
+    - ""
+    - "&6Total couples: &f{0}"
+    - "&eClick to open"
+
+  btn-churches-name: "&6⛪ Churches & Temples"
+  btn-churches-lore:
+    - "&7List of available churches for"
+    - "&7ceremonies and visits."
+    - ""
+    - "&6Available churches: &f{0}"
+    - "&eClick to choose"
+
+  btn-priests-name: "&b✦ Online Priests"
+  btn-priests-lore:
+    - "&7Online player-priests who"
+    - "&7can perform a ceremony."
+    - ""
+    - "&6Online: &f{0}"
+    - "&eClick to view"
+
+  btn-propose-name: "&a💍 Propose Marriage"
+  btn-propose-lore:
+    - "&7You are currently single."
+    - "&7Approach &f-Priest- &7together"
+    - "&7or send a proposal manually."
+
+  status-married-name: "&d❤ Married to &f{0}"
+  status-married-lore:
+    - "&7Wedding date: &f{0}"
+    - "&7Priest: &f{1}"
+    - "&7Surname: &f{2}"
+
+  action-tp-name: "&a✈ Teleport to Partner"
+  action-tp-lore:
+    - "&7Instantly teleport to your spouse."
+    - "&8Command: /marry tp"
+
+  action-backpack-name: "&6🎒 Family Backpack"
+  action-backpack-lore:
+    - "&7Open your shared family inventory."
+    - "&8Command: /marry backpack"
+
+  action-color-name: "&d🎨 Chat Heart Color"
+  action-color-lore:
+    - "&7Choose your family prefix color."
+    - "&8Command: /marry setcolor"
+
+  action-gift-name: "&e🎁 Gift Held Item"
+  action-gift-lore:
+    - "&7Send the item in your main hand."
+    - "&8Command: /marry gift"
+
+  action-home-name: "&b🏡 Family Home"
+  action-home-lore:
+    - "&7Left-Click: &fTeleport home (/marry home)"
+    - "&7Right-Click: &fSet home point (/marry sethome)"
+
+  action-chat-name: "&3💬 Family Chat"
+  action-chat-lore:
+    - "&7Toggle private chat mode"
+    - "&7for spouses only."
+    - "&8Command: /marry chat"
+
+  action-divorce-name: "&c💔 File for Divorce"
+  action-divorce-lore:
+    - "&7Dissolve your current marriage."
+    - "&cWarning: confirmation required!"
+
+  confirm-yes-name: "&c&lYes, end marriage"
+  confirm-yes-lore:
+    - "&7Are you sure you want to divorce?"
+    - "&7Divorce cost: &e{0}"
+
+  confirm-no-name: "&a&lNo, go back"
+  confirm-no-lore:
+    - "&7Keep your marriage and return."
+
+  couple-item-name: "&d{0} &c❤ &d{1}"
+  couple-item-lore:
+    - "&7Wedding date: &f{0}"
+    - "&7Priest: &f{1}"
+    - "&7Surname: &f{2}"
+
+  church-item-name: "&6⛪ {0}"
+  church-item-lore:
+    - "&7World: &f{0}"
+    - "&7Coordinates: &f{1}, {2}, {3}"
+    - ""
+    - "&eClick to teleport"
+
+  priest-item-name: "&b✦ {0}"
+  priest-item-lore:
+    - "&7Status: &aOnline"
+    - "&7Message this player to"
+    - "&7arrange a wedding ceremony."
+
+  color-item-lore:
+    - "&7Click to select"
+  colors:
+    RED: "&cRed"
+    LIGHT_PURPLE: "&dPink"
+    DARK_PURPLE: "&5Purple"
+    GOLD: "&6Gold"
+    YELLOW: "&eYellow"
+    GREEN: "&aLime"
+    DARK_GREEN: "&2Green"
+    AQUA: "&bAqua"
+    DARK_AQUA: "&3Dark Aqua"
+    BLUE: "&9Blue"
+    DARK_BLUE: "&1Dark Blue"
+    WHITE: "&fWhite"
+    GRAY: "&7Light Gray"
+    DARK_GRAY: "&8Dark Gray"
+
+page:
+  back: "&c⬅ Back"
+  prev-page: "&e⬅ Previous Page"
+  next-page: "&eNext Page ➡"
+  current-page: "&6Page {0}"

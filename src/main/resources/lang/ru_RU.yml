@@ -27,7 +27,7 @@ msg:
   money-withdrawn: "&7Со счёта списано &e{0} &7монет."
 
 gui:
-  marry-menu-title: "&8Меню браков • MC Real World"
+  marry-menu-title: "&8Меню браков"
   couples-list-title: "&8Женатые пары (Стр. {0})"
   churches-list-title: "&8Церкви и храмы"
   priests-list-title: "&8Священники онлайн"
@@ -138,7 +138,23 @@ gui:
     - "&7Статус: &aВ сети"
     - "&7Напишите игроку, чтобы"
     - "&7договориться о венчании."
-
+  color-item-lore:
+    - "&7Нажмите, чтобы выбрать"
+  colors:
+    RED: "&cКрасный"
+    LIGHT_PURPLE: "&dРозовый"
+    DARK_PURPLE: "&5Фиолетовый"
+    GOLD: "&6Золотой"
+    YELLOW: "&eЖёлтый"
+    GREEN: "&aЛаймовый"
+    DARK_GREEN: "&2Зелёный"
+    AQUA: "&bГолубой"
+    DARK_AQUA: "&3Бирюзовый"
+    BLUE: "&9Синий"
+    DARK_BLUE: "&1Тёмно-синий"
+    WHITE: "&fБелый"
+    GRAY: "&7Светло-серый"
+    DARK_GRAY: "&8Тёмно-серый"
 page:
   back: "&c⬅ Назад"
   prev-page: "&e⬅ Предыдущая страница"
