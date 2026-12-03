@@ -1,0 +1,21 @@
+name: MCRW-MarriageGUI
+version: '${project.version}'
+main: ru.mcrealworld.marriagegui.MCRWMarriageGUI
+api-version: '1.21'
+authors: [MCRealWorld]
+depend: [MarriageMaster]
+softdepend: [Citizens]
+
+commands:
+  marrymenu:
+    description: Открыть главное меню браков
+    aliases: [mmenu, свадьба]
+    usage: /marrymenu [reload|setchurch|delchurch]
+
+permissions:
+  marriagegui.church.tp:
+    description: Разрешение на телепортацию в церкви через меню
+    default: true
+  marriagegui.admin:
+    description: Управление церквями и перезагрузка плагина
+    default: op
