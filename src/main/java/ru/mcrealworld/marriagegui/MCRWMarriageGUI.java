@@ -17,6 +17,7 @@ public final class MCRWMarriageGUI extends JavaPlugin {
     private MessageManager messageManager;
     private ChurchManager churchManager;
     private CeremonyManager ceremonyManager;
+    private EconomyManager economyManager;
 
     @Override
     public void onEnable() {
@@ -32,6 +33,7 @@ public final class MCRWMarriageGUI extends JavaPlugin {
 
         this.messageManager = new MessageManager(this);
         this.churchManager = new ChurchManager(this);
+        this.economyManager = new EconomyManager(this);
         this.ceremonyManager = new CeremonyManager(this);
 
         MarryMenuCommand cmd = new MarryMenuCommand(this);
@@ -71,6 +73,10 @@ public final class MCRWMarriageGUI extends JavaPlugin {
 
     public MessageManager getMessageManager() {
         return messageManager;
+    }
+    
+    public EconomyManager getEconomyManager() {
+        return economyManager;
     }
 
     public ChurchManager getChurchManager() {
