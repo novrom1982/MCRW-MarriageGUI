@@ -120,7 +120,7 @@ language: "ru_RU" # Доступны: ru_RU, en_US или ваш собстве�
    ```bash
    mvn clean package
    ```
-3. Готовый файл появится в `target/MCRW-MarriageGUI-1.0.0.jar`.
+3. Готовый файл появится в `target/MCRW-MarriageGUI-1.1.1.jar`.
 
 ---
 
