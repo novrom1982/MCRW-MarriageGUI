@@ -17,3 +17,10 @@ gui:
   couple-item-material: "PLAYER_HEAD"
   church-default-icon: "BELL"
   priest-item-material: "PLAYER_HEAD"
+
+economy:
+  enabled: true
+  marry-cost: 1000.0
+  divorce-cost: 2000.0
+  # Кто оплачивает свадьбу у NPC: "initiator" (кто кликнул по NPC) или "both" (поровну / с каждого)
+  marry-payer: "initiator"
