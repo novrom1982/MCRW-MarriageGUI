@@ -4,9 +4,11 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
 import ru.mcrealworld.marriagegui.MCRWMarriageGUI;
 
 import java.io.File;
@@ -14,10 +16,21 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.UUID;
 
 public class ChurchManager {
 
-    public record Church(String id, String name, Material icon, Location location) {}
+    public record Church(String id, String name, Material icon, Location location, UUID ownerUuid, String ownerName) {
+        public boolean isOwner(CommandSender sender) {
+            if (sender.hasPermission("marriagegui.admin")) {
+                return true;
+            }
+            if (sender instanceof Player player && ownerUuid != null) {
+                return ownerUuid.equals(player.getUniqueId());
+            }
+            return false;
+        }
+    }
 
     private final MCRWMarriageGUI plugin;
     private final File file;
@@ -62,11 +75,25 @@ public class ChurchManager {
             float yaw = (float) cSec.getDouble("yaw");
             float pitch = (float) cSec.getDouble("pitch");
 
-            churches.put(id.toLowerCase(), new Church(id.toLowerCase(), name, icon, new Location(world, x, y, z, yaw, pitch)));
+            UUID ownerUuid = null;
+            String rawUuid = cSec.getString("owner-uuid");
+            if (rawUuid != null && !rawUuid.isEmpty()) {
+                try {
+                    ownerUuid = UUID.fromString(rawUuid);
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
+            String ownerName = cSec.getString("owner-name", "Server");
+
+            churches.put(id.toLowerCase(), new Church(
+                    id.toLowerCase(), name, icon,
+                    new Location(world, x, y, z, yaw, pitch),
+                    ownerUuid, ownerName
+            ));
         }
     }
 
-    public void setChurch(String id, String name, Location loc) {
+    public void setChurch(String id, String name, Location loc, Player creator) {
         String key = id.toLowerCase();
         String path = "churches." + key;
         config.set(path + ".name", name);
@@ -79,6 +106,11 @@ public class ChurchManager {
         config.set(path + ".z", Math.round(loc.getZ() * 100.0) / 100.0);
         config.set(path + ".yaw", Math.round(loc.getYaw() * 100.0) / 100.0);
         config.set(path + ".pitch", Math.round(loc.getPitch() * 100.0) / 100.0);
+
+        if (creator != null) {
+            config.set(path + ".owner-uuid", creator.getUniqueId().toString());
+            config.set(path + ".owner-name", creator.getName());
+        }
 
         save();
         reload();

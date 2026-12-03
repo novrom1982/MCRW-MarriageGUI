@@ -25,6 +25,8 @@ msg:
   not-enough-money: "&cNot enough money! Required: &e{0}&c."
   partner-not-enough-money: "&cPlayer &e{0} &cdoes not have enough money for the wedding (&e{1}&c)!"
   money-withdrawn: "&7Withdrawn &e{0} &7from your account."
+  priest-only-church: "&cOnly appointed priests can create or delete churches!"
+  not-church-owner: "&cYou cannot modify or delete someone else's church (owner: &e{0}&c)!"
 
 gui:
   marry-menu-title: "&8Marriage Menu"

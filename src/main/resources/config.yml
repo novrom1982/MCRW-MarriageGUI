@@ -28,3 +28,8 @@ economy:
   divorce-cost: 2000.0
   # Кто оплачивает свадьбу у NPC: "initiator" (кто кликнул по NPC) или "both" (поровну / с каждого)
   marry-payer: "initiator"
+
+churches:
+  # true — создавать и удалять церкви могут только назначенные священники (/marry setpriest) и админы (marriagegui.admin)
+  # false — только игроки с правом marriagegui.admin
+  priest-only: true
