@@ -229,6 +229,7 @@ public class MenuFactory {
         inv.setItem(11, createItem(Material.RED_CONCRETE,
                 msg.getComponent("gui.confirm-yes-name"),
                 msg.getComponentList("gui.confirm-yes-lore"),
+                msg.getComponentList("gui.confirm-yes-lore", plugin.getEconomyManager().format(plugin.getEconomyManager().getDivorceCost())),
                 "CONFIRM_DIVORCE_YES", null));
 
         inv.setItem(15, createItem(Material.LIME_CONCRETE,
