@@ -22,6 +22,9 @@ msg:
   reloaded: "&aКонфигурация и сообщения MCRW-MarriageGUI перезагружены!"
   enter-partner-name: "&eИспользуйте команду: &6/marry <ник_игрока> &eили подойдите вдвоём к священнику."
   divorce-cancelled: "&eРазвод отменён."
+  not-enough-money: "&cНедостаточно средств! Необходимо: &e{0} &cмонет."
+  partner-not-enough-money: "&cУ игрока &e{0} &cнедостаточно средств для оплаты свадьбы (&e{1}&c монет)!"
+  money-withdrawn: "&7Со счёта списано &e{0} &7монет."
 
 gui:
   marry-menu-title: "&8Меню браков • MC Real World"
@@ -108,6 +111,7 @@ gui:
   confirm-yes-name: "&c&lДа, расторгнуть брак"
   confirm-yes-lore:
     - "&7Вы уверены, что хотите развестись?"
+    - "&7Стоимость развода: &e{0} монет"
     - "&8Команда: /marry divorce"
   confirm-no-name: "&a&lНет, вернуться назад"
   confirm-no-lore:
