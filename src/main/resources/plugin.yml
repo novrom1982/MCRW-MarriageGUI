@@ -4,7 +4,7 @@ main: ru.mcrealworld.marriagegui.MCRWMarriageGUI
 api-version: '1.21'
 authors: [MCRealWorld]
 depend: [MarriageMaster]
-softdepend: [Citizens]
+softdepend: [Citizens, Vault]
 
 commands:
   marrymenu:
