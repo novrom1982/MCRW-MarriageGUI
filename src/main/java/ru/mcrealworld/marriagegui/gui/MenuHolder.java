@@ -11,7 +11,8 @@ public class MenuHolder implements InventoryHolder {
         COUPLES,
         CHURCHES,
         PRIESTS,
-        DIVORCE_CONFIRM
+        DIVORCE_CONFIRM,
+        COLOR_PICKER
     }
 
     private final MenuType type;

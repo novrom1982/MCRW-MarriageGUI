@@ -4,30 +4,47 @@ import net.milkbowl.vault.economy.Economy;
 import net.milkbowl.vault.economy.EconomyResponse;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.server.ServiceRegisterEvent;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import ru.mcrealworld.marriagegui.MCRWMarriageGUI;
 
-public class EconomyManager {
+public class EconomyManager implements Listener {
 
     private final MCRWMarriageGUI plugin;
     private Economy economy;
 
     public EconomyManager(MCRWMarriageGUI plugin) {
         this.plugin = plugin;
-        setupEconomy();
+        Bukkit.getPluginManager().registerEvents(this, plugin);
+        setupEconomy(false);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> setupEconomy(true), 20L);
     }
 
-    private void setupEconomy() {
+    @EventHandler
+    public void onServiceRegister(ServiceRegisterEvent event) {
+        if (this.economy == null && event.getProvider().getService() == Economy.class) {
+            setupEconomy(false);
+        }
+    }
+
+    private void setupEconomy(boolean logWarning) {
+        if (this.economy != null) return;
         if (!plugin.getConfig().getBoolean("economy.enabled", true)) {
             return;
         }
         if (Bukkit.getPluginManager().getPlugin("Vault") == null) {
-            plugin.getLogger().warning("Vault не найден! Экономика в MCRW-MarriageGUI отключена.");
+            if (logWarning) {
+                plugin.getLogger().warning("Vault не найден! Экономика в MCRW-MarriageGUI отключена.");
+            }
             return;
         }
         RegisteredServiceProvider<Economy> rsp = Bukkit.getServicesManager().getRegistration(Economy.class);
         if (rsp == null) {
-            plugin.getLogger().warning("Провайдер экономики Vault не найден! Экономика отключена.");
+            if (logWarning) {
+                plugin.getLogger().warning("Провайдер экономики Vault не найден! Экономика отключена.");
+            }
             return;
         }
         this.economy = rsp.getProvider();
@@ -35,7 +52,13 @@ public class EconomyManager {
     }
 
     public boolean isEnabled() {
-        return economy != null && plugin.getConfig().getBoolean("economy.enabled", true);
+        if (!plugin.getConfig().getBoolean("economy.enabled", true)) {
+            return false;
+        }
+        if (economy == null) {
+            setupEconomy(false);
+        }
+        return economy != null;
     }
 
     public double getMarryCost() {
@@ -62,7 +85,7 @@ public class EconomyManager {
     }
 
     public String format(double amount) {
-        if (economy != null) {
+        if (isEnabled()) {
             return economy.format(amount);
         }
         return String.valueOf((int) amount);

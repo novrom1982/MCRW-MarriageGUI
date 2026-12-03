@@ -54,13 +54,16 @@ public class MenuClickListener implements Listener {
                 player.closeInventory();
                 player.performCommand("marry tp");
             }
-            case "CMD_KISS" -> {
+            case "CMD_BACKPACK" -> {
                 player.closeInventory();
-                player.performCommand("marry kiss");
+                player.performCommand("marry backpack");
             }
-            case "CMD_HUG" -> {
+            case "OPEN_COLOR_PICKER" -> MenuFactory.openColorPickerMenu(plugin, player);
+            case "SET_COLOR" -> {
                 player.closeInventory();
-                player.performCommand("marry hug");
+                if (data != null) {
+                    player.performCommand("marry setcolor " + data);
+                }
             }
             case "CMD_GIFT" -> {
                 player.closeInventory();
@@ -80,6 +83,10 @@ public class MenuClickListener implements Listener {
             }
             case "CONFIRM_DIVORCE_YES" -> {
                 player.closeInventory();
+                var mp = plugin.getMarriageMaster().getPlayerData(player);
+                if (!mp.isMarried() || mp.getMarriageData() == null) {
+                    return;
+                }
                 var eco = plugin.getEconomyManager();
                 double divorceCost = eco.getDivorceCost();
                 if (eco.isEnabled() && divorceCost > 0) {
@@ -89,7 +96,7 @@ public class MenuClickListener implements Listener {
                     }
                     plugin.getMessageManager().send(player, "msg.money-withdrawn", eco.format(divorceCost));
                 }
-                player.performCommand("marry divorce");
+                mp.getMarriageData().divorce();
             }
             case "TP_CHURCH" -> {
                 player.closeInventory();

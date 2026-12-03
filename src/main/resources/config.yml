@@ -17,6 +17,8 @@ gui:
   couple-item-material: "PLAYER_HEAD"
   church-default-icon: "BELL"
   priest-item-material: "PLAYER_HEAD"
+  # Показывать ли кнопку общего рюкзака (/marry backpack, требует Minepacks)
+  show-backpack: true
 
 economy:
   enabled: true

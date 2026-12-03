@@ -37,7 +37,7 @@ public class MenuFactory {
         fillBorders(plugin, inv);
 
         MarriagePlayer mp = plugin.getMarriageMaster().getPlayerData(player);
-        int totalCouples = plugin.getMarriageMaster().getMarriageManager().getMarriages().size();
+        int totalCouples = plugin.getMarriageMaster().getMarriages().size();
         int totalChurches = plugin.getChurchManager().getChurches().size();
         long onlinePriests = Bukkit.getOnlinePlayers().stream()
                 .filter(p -> plugin.getMarriageMaster().getPlayerData(p).isPriest())
@@ -79,15 +79,17 @@ public class MenuFactory {
                     msg.getComponentList("gui.action-tp-lore"),
                     "CMD_TP", null));
 
-            inv.setItem(20, createItem(Material.POPPY,
-                    msg.getComponent("gui.action-kiss-name"),
-                    msg.getComponentList("gui.action-kiss-lore"),
-                    "CMD_KISS", null));
+            if (plugin.getConfig().getBoolean("gui.show-backpack", true)) {
+                inv.setItem(20, createItem(Material.BUNDLE,
+                        msg.getComponent("gui.action-backpack-name"),
+                        msg.getComponentList("gui.action-backpack-lore"),
+                        "CMD_BACKPACK", null));
+            }
 
-            inv.setItem(21, createItem(Material.HONEY_BOTTLE,
-                    msg.getComponent("gui.action-hug-name"),
-                    msg.getComponentList("gui.action-hug-lore"),
-                    "CMD_HUG", null));
+            inv.setItem(21, createItem(Material.MAGENTA_DYE,
+                    msg.getComponent("gui.action-color-name"),
+                    msg.getComponentList("gui.action-color-lore"),
+                    "OPEN_COLOR_PICKER", null));
 
             inv.setItem(22, createItem(Material.CHEST,
                     msg.getComponent("gui.action-gift-name"),
@@ -121,7 +123,7 @@ public class MenuFactory {
 
     public static void openCouplesMenu(MCRWMarriageGUI plugin, Player player, int page) {
         MessageManager msg = plugin.getMessageManager();
-        List<Marriage> marriages = new ArrayList<>(plugin.getMarriageMaster().getMarriageManager().getMarriages());
+        List<Marriage> marriages = new ArrayList<>(plugin.getMarriageMaster().getMarriages());
         int pageSize = 28;
         int maxPage = Math.max(0, (marriages.size() - 1) / pageSize);
         int currentPage = Math.max(0, Math.min(page, maxPage));
@@ -228,7 +230,6 @@ public class MenuFactory {
 
         inv.setItem(11, createItem(Material.RED_CONCRETE,
                 msg.getComponent("gui.confirm-yes-name"),
-                msg.getComponentList("gui.confirm-yes-lore"),
                 msg.getComponentList("gui.confirm-yes-lore", plugin.getEconomyManager().format(plugin.getEconomyManager().getDivorceCost())),
                 "CONFIRM_DIVORCE_YES", null));
 
@@ -302,5 +303,46 @@ public class MenuFactory {
             head.setItemMeta(meta);
         }
         return head;
+    }
+
+    public static void openColorPickerMenu(MCRWMarriageGUI plugin, Player player) {
+        MessageManager msg = plugin.getMessageManager();
+        MenuHolder holder = new MenuHolder(MenuHolder.MenuType.COLOR_PICKER, 0);
+        Inventory inv = Bukkit.createInventory(holder, 36, msg.getComponent("gui.color-picker-title"));
+        holder.setInventory(inv);
+
+        fillBorders(plugin, inv);
+
+        record ColorOption(Material mat, String title, String colorCode) {}
+        List<ColorOption> colors = List.of(
+                new ColorOption(Material.RED_DYE, "&cКрасный", "RED"),
+                new ColorOption(Material.PINK_DYE, "&dРозовый", "LIGHT_PURPLE"),
+                new ColorOption(Material.PURPLE_DYE, "&5Фиолетовый", "DARK_PURPLE"),
+                new ColorOption(Material.ORANGE_DYE, "&6Золотой", "GOLD"),
+                new ColorOption(Material.YELLOW_DYE, "&eЖёлтый", "YELLOW"),
+                new ColorOption(Material.LIME_DYE, "&aЛаймовый", "GREEN"),
+                new ColorOption(Material.GREEN_DYE, "&2Зелёный", "DARK_GREEN"),
+                new ColorOption(Material.LIGHT_BLUE_DYE, "&bГолубой", "AQUA"),
+                new ColorOption(Material.CYAN_DYE, "&3Бирюзовый", "DARK_AQUA"),
+                new ColorOption(Material.BLUE_DYE, "&9Синий", "BLUE"),
+                new ColorOption(Material.LAPIS_LAZULI, "&1Тёмно-синий", "DARK_BLUE"),
+                new ColorOption(Material.WHITE_DYE, "&fБелый", "WHITE"),
+                new ColorOption(Material.LIGHT_GRAY_DYE, "&7Светло-серый", "GRAY"),
+                new ColorOption(Material.GRAY_DYE, "&8Тёмно-серый", "DARK_GRAY")
+        );
+
+        int[] slots = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25};
+        var legacy = net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacyAmpersand();
+
+        for (int i = 0; i < colors.size() && i < slots.length; i++) {
+            ColorOption opt = colors.get(i);
+            inv.setItem(slots[i], createItem(opt.mat(),
+                    legacy.deserialize(opt.title() + " ❤"),
+                    List.of(legacy.deserialize("&7Нажмите, чтобы выбрать")),
+                    "SET_COLOR", opt.colorCode()));
+        }
+
+        inv.setItem(31, createItem(Material.ARROW, msg.getComponent("page.back"), List.of(), "BACK_MAIN", null));
+        player.openInventory(inv);
     }
 }

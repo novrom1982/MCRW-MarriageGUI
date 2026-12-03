@@ -1,6 +1,5 @@
 package ru.mcrealworld.marriagegui.managers;
 
-import at.pcgamingfreaks.MarriageMaster.Bukkit.API.MarriageManager;
 import at.pcgamingfreaks.MarriageMaster.Bukkit.API.MarriagePlayer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -58,7 +57,6 @@ public class CeremonyManager {
         }
 
         // 2. Проверка отсутствия брака (без многожёнства)
-        MarriageManager mm = plugin.getMarriageMaster().getMarriageManager();
         MarriagePlayer mp1 = plugin.getMarriageMaster().getPlayerData(p1);
         MarriagePlayer mp2 = plugin.getMarriageMaster().getPlayerData(p2);
 
@@ -78,26 +76,7 @@ public class CeremonyManager {
             return;
         }
 
-        CeremonySession session = new CeremonySession(p1.getUniqueId(), p2.getUniqueId(), priestName);
-        activeSessions.put(p1.getUniqueId(), session);
-        activeSessions.put(p2.getUniqueId(), session);
-
-        msg.send(p1, "msg.ceremony-started", priestName, p1.getName(), p2.getName());
-        msg.send(p2, "msg.ceremony-started", priestName, p1.getName(), p2.getName());
-
-        sendConsentPrompt(p1, p2.getName());
-        sendConsentPrompt(p2, p1.getName());
-
-        long timeoutTicks = plugin.getConfig().getLong("npc.request-timeout", 30L) * 20L;
-        session.timeoutTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (activeSessions.remove(p1.getUniqueId()) != null) {
-                activeSessions.remove(p2.getUniqueId());
-                if (p1.isOnline()) msg.send(p1, "msg.timeout-marriage");
-                if (p2.isOnline()) msg.send(p2, "msg.timeout-marriage");
-            }
-        }, timeoutTicks);
-        
-        // 4. Проверка баланса Vault до начала церемонии
+        // 4. Проверка баланса Vault ДО начала диалога
         EconomyManager eco = plugin.getEconomyManager();
         double cost = eco.getMarryCost();
         if (eco.isEnabled() && cost > 0) {
@@ -118,6 +97,26 @@ public class CeremonyManager {
                 }
             }
         }
+
+        // Запуск церемонии только после всех проверок
+        CeremonySession session = new CeremonySession(p1.getUniqueId(), p2.getUniqueId(), priestName);
+        activeSessions.put(p1.getUniqueId(), session);
+        activeSessions.put(p2.getUniqueId(), session);
+
+        msg.send(p1, "msg.ceremony-started", priestName, p1.getName(), p2.getName());
+        msg.send(p2, "msg.ceremony-started", priestName, p1.getName(), p2.getName());
+
+        sendConsentPrompt(p1, p2.getName());
+        sendConsentPrompt(p2, p1.getName());
+
+        long timeoutTicks = plugin.getConfig().getLong("npc.request-timeout", 30L) * 20L;
+        session.timeoutTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (activeSessions.remove(p1.getUniqueId()) != null) {
+                activeSessions.remove(p2.getUniqueId());
+                if (p1.isOnline()) msg.send(p1, "msg.timeout-marriage");
+                if (p2.isOnline()) msg.send(p2, "msg.timeout-marriage");
+            }
+        }, timeoutTicks);
     }
 
     private void sendConsentPrompt(Player target, String partnerName) {
@@ -167,7 +166,6 @@ public class CeremonyManager {
             MarriagePlayer mp1 = plugin.getMarriageMaster().getPlayerData(p1);
             MarriagePlayer mp2 = plugin.getMarriageMaster().getPlayerData(p2);
 
-            // Повторная проверка перед записью
             if (mp1.isMarried() || mp2.isMarried()) return;
 
             EconomyManager eco = plugin.getEconomyManager();
@@ -192,8 +190,8 @@ public class CeremonyManager {
                 }
             }
 
-            // Регистрация брака через MarriageMaster API (без живого священника)
-            plugin.getMarriageMaster().getMarriageManager().marry(mp1, mp2);
+            // true = обход проверки живого священника (NPC сам регистрирует брак)
+            plugin.getMarriageMaster().getMarriageManager().marry(mp1, mp2, true);
 
             msg.send(p1, "msg.marriage-success", p1.getName(), p2.getName());
             msg.send(p2, "msg.marriage-success", p1.getName(), p2.getName());

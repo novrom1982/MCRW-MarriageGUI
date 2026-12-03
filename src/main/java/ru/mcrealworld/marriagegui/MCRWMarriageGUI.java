@@ -10,6 +10,7 @@ import ru.mcrealworld.marriagegui.listeners.MenuClickListener;
 import ru.mcrealworld.marriagegui.managers.CeremonyManager;
 import ru.mcrealworld.marriagegui.managers.ChurchManager;
 import ru.mcrealworld.marriagegui.managers.MessageManager;
+import ru.mcrealworld.marriagegui.managers.EconomyManager;
 
 public final class MCRWMarriageGUI extends JavaPlugin {
 
@@ -74,13 +75,12 @@ public final class MCRWMarriageGUI extends JavaPlugin {
     public MessageManager getMessageManager() {
         return messageManager;
     }
-    
-    public EconomyManager getEconomyManager() {
-        return economyManager;
-    }
 
     public ChurchManager getChurchManager() {
         return churchManager;
+    }
+
+    public EconomyManager getEconomyManager() { return economyManager;
     }
 
     public CeremonyManager getCeremonyManager() {

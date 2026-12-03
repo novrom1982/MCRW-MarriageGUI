@@ -76,15 +76,17 @@ gui:
     - "&7Мгновенно переместиться к супругу(е)."
     - "&8Команда: /marry tp"
 
-  action-kiss-name: "&d💋 Поцеловать партнёра"
-  action-kiss-lore:
-    - "&7Проявить нежность рядом с партнёром."
-    - "&8Команда: /marry kiss"
+  color-picker-title: "&8Выбор цвета сердечка"
 
-  action-hug-name: "&6🤗 Обнять партнёра"
-  action-hug-lore:
-    - "&7Тепло обнять своего партнёра."
-    - "&8Команда: /marry hug"
+  action-backpack-name: "&6🎒 Семейный рюкзак"
+  action-backpack-lore:
+    - "&7Открыть общий инвентарь семьи."
+    - "&8Команда: /marry backpack"
+
+  action-color-name: "&d🎨 Цвет сердечка в чате"
+  action-color-lore:
+    - "&7Выбрать цвет семейного префикса."
+    - "&8Команда: /marry setcolor"
 
   action-gift-name: "&e🎁 Подарить предмет в руке"
   action-gift-lore:
