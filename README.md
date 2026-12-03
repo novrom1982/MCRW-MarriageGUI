@@ -123,4 +123,4 @@ language: "ru_RU" # Доступны: ru_RU, en_US или ваш собстве�
 
 ---
 
-Разработано специально для проекта **[MC Real World](https://mcrealworld.ru)**.
+Разработано специально для проекта **[MC Real World](http://mcrealworld.ru)**.
