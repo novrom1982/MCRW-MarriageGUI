@@ -96,6 +96,28 @@ public class CeremonyManager {
                 if (p2.isOnline()) msg.send(p2, "msg.timeout-marriage");
             }
         }, timeoutTicks);
+        
+        // 4. Проверка баланса Vault до начала церемонии
+        EconomyManager eco = plugin.getEconomyManager();
+        double cost = eco.getMarryCost();
+        if (eco.isEnabled() && cost > 0) {
+            if ("both".equals(eco.getMarryPayerMode())) {
+                if (!eco.has(p1, cost)) {
+                    msg.send(p1, "msg.not-enough-money", eco.format(cost));
+                    return;
+                }
+                if (!eco.has(p2, cost)) {
+                    msg.send(p1, "msg.partner-not-enough-money", p2.getName(), eco.format(cost));
+                    msg.send(p2, "msg.not-enough-money", eco.format(cost));
+                    return;
+                }
+            } else {
+                if (!eco.has(p1, cost)) {
+                    msg.send(p1, "msg.not-enough-money", eco.format(cost));
+                    return;
+                }
+            }
+        }
     }
 
     private void sendConsentPrompt(Player target, String partnerName) {
@@ -147,6 +169,28 @@ public class CeremonyManager {
 
             // Повторная проверка перед записью
             if (mp1.isMarried() || mp2.isMarried()) return;
+
+            EconomyManager eco = plugin.getEconomyManager();
+            double cost = eco.getMarryCost();
+            if (eco.isEnabled() && cost > 0) {
+                if ("both".equals(eco.getMarryPayerMode())) {
+                    if (!eco.has(p1, cost) || !eco.has(p2, cost)) {
+                        msg.send(p1, "msg.not-enough-money", eco.format(cost));
+                        msg.send(p2, "msg.not-enough-money", eco.format(cost));
+                        return;
+                    }
+                    eco.withdraw(p1, cost);
+                    eco.withdraw(p2, cost);
+                    msg.send(p1, "msg.money-withdrawn", eco.format(cost));
+                    msg.send(p2, "msg.money-withdrawn", eco.format(cost));
+                } else {
+                    if (!eco.withdraw(p1, cost)) {
+                        msg.send(p1, "msg.not-enough-money", eco.format(cost));
+                        return;
+                    }
+                    msg.send(p1, "msg.money-withdrawn", eco.format(cost));
+                }
+            }
 
             // Регистрация брака через MarriageMaster API (без живого священника)
             plugin.getMarriageMaster().getMarriageManager().marry(mp1, mp2);
