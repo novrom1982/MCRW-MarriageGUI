@@ -27,7 +27,7 @@ msg:
   money-withdrawn: "&7Со счёта списано &e{0} &7монет."
 
 gui:
-  marry-menu-title: "&8Меню браков • MC Real World"
+  marry-menu-title: "&8Меню браков"
   couples-list-title: "&8Женатые пары (Стр. {0})"
   churches-list-title: "&8Церкви и храмы"
   priests-list-title: "&8Священники онлайн"
