@@ -80,6 +80,15 @@ public class MenuClickListener implements Listener {
             }
             case "CONFIRM_DIVORCE_YES" -> {
                 player.closeInventory();
+                var eco = plugin.getEconomyManager();
+                double divorceCost = eco.getDivorceCost();
+                if (eco.isEnabled() && divorceCost > 0) {
+                    if (!eco.withdraw(player, divorceCost)) {
+                        plugin.getMessageManager().send(player, "msg.not-enough-money", eco.format(divorceCost));
+                        return;
+                    }
+                    plugin.getMessageManager().send(player, "msg.money-withdrawn", eco.format(divorceCost));
+                }
                 player.performCommand("marry divorce");
             }
             case "TP_CHURCH" -> {
