@@ -82,6 +82,7 @@
 | `/marrymenu setchurch <id> [название]` | — | Создать или обновить свою церковь на текущей позиции | Священник (`/marry setpriest`) или `marriagegui.admin` |
 | `/marrymenu delchurch <id>` | — | Удалить свою церковь по её ID (админы могут удалять любые) | Священник (`/marry setpriest`) или `marriagegui.admin` |
 | `/marrymenu reload` | — | Перезагрузить `config.yml`, `messages.yml` и `churches.yml` | `marriagegui.admin` |
+> **Защита церквей:** при создании церкви плагин сохраняет её владельца в `churches.yml`. Обычный священник может изменять и удалять только свои церкви, а администраторы с правом `marriagegui.admin` имеют доступ ко всем храмам (поведение настраивается параметром `churches.priest-only` в `config.yml`).
 
 ---
 
