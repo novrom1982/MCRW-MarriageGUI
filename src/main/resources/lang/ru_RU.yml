@@ -34,6 +34,7 @@ gui:
   churches-list-title: "&8Церкви и храмы"
   priests-list-title: "&8Священники онлайн"
   divorce-confirm-title: "&8Подтверждение развода"
+  priest-npc-name: "-Priest-"
 
   # Кнопки главного меню
   btn-couples-name: "&d❤ Список женатых пар"

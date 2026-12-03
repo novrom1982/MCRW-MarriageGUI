@@ -35,6 +35,7 @@ gui:
   priests-list-title: "&8Online Priests"
   divorce-confirm-title: "&8Confirm Divorce"
   color-picker-title: "&8Choose Heart Color"
+  priest-npc-name: "-Priest-"
 
   btn-couples-name: "&d❤ Married Couples"
   btn-couples-lore:

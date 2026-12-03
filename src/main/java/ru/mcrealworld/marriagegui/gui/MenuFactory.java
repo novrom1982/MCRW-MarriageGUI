@@ -64,7 +64,7 @@ public class MenuFactory {
             MarriagePlayer partner = marriage.getPartner(mp);
             String partnerName = partner != null ? partner.getName() : "Неизвестно";
             String dateStr = marriage.getWeddingDate() != null ? DATE_FORMAT.format(marriage.getWeddingDate()) : "—";
-            String priestName = marriage.getPriest() != null ? marriage.getPriest().getName() : "-Priest-";
+            String priestName = resolvePriestName(msg, marriage);
             String surname = marriage.getSurname() != null && !marriage.getSurname().isEmpty() ? marriage.getSurname() : "Нет";
 
             // Слот 13: Карточка супруга
@@ -147,7 +147,7 @@ public class MenuFactory {
             String p1Name = m.getPartner1() != null ? m.getPartner1().getName() : "?";
             String p2Name = m.getPartner2() != null ? m.getPartner2().getName() : "?";
             String dateStr = m.getWeddingDate() != null ? DATE_FORMAT.format(m.getWeddingDate()) : "—";
-            String priestName = m.getPriest() != null ? m.getPriest().getName() : "-Priest-";
+            String priestName = resolvePriestName(msg, m);
             String surname = m.getSurname() != null && !m.getSurname().isEmpty() ? m.getSurname() : "Нет";
 
             OfflinePlayer owner = m.getPartner1() != null ? Bukkit.getOfflinePlayer(m.getPartner1().getUUID()) : null;
@@ -345,5 +345,21 @@ public class MenuFactory {
 
         inv.setItem(31, createItem(Material.ARROW, msg.getComponent("page.back"), List.of(), "BACK_MAIN", null));
         player.openInventory(inv);
+    }
+
+    private static String resolvePriestName(MessageManager msg, Marriage marriage) {
+        if (marriage.getPriest() == null) {
+            return msg.getRaw("gui.priest-npc-name");
+        }
+        String pName = marriage.getPriest().getName();
+        if (pName == null || pName.isEmpty() || pName.equalsIgnoreCase("CONSOLE")) {
+            return msg.getRaw("gui.priest-npc-name");
+        }
+        String p1 = marriage.getPartner1() != null ? marriage.getPartner1().getName() : "";
+        String p2 = marriage.getPartner2() != null ? marriage.getPartner2().getName() : "";
+        if (pName.equalsIgnoreCase(p1) || pName.equalsIgnoreCase(p2)) {
+            return msg.getRaw("gui.priest-npc-name");
+        }
+        return pName;
     }
 }
